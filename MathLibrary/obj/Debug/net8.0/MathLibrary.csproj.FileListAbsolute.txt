@@ -1,0 +1,11 @@
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\bin\Debug\net8.0\MathLibrary.deps.json
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\bin\Debug\net8.0\MathLibrary.dll
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\bin\Debug\net8.0\MathLibrary.pdb
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\MathLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\MathLibrary.AssemblyInfoInputs.cache
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\MathLibrary.AssemblyInfo.cs
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\MathLibrary.csproj.CoreCompileInputs.cache
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\MathLibrary.dll
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\refint\MathLibrary.dll
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\MathLibrary.pdb
+C:\Users\alex_\source\repos\MathLibrary\MathLibrary\obj\Debug\net8.0\ref\MathLibrary.dll
