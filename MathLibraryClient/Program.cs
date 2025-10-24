@@ -65,6 +65,8 @@ namespace MathLibraryClient
                 Console.WriteLine($"Ошибка при возведении в степень: {ex.Message}");
             }
 
+            Console.WriteLine("----------------------------------------------------");
+
             // Тестирование Factorial
             try
             {
