@@ -16,3 +16,4 @@ C:\Users\alex_\source\repos\MathLibrary\MathLibraryClient\obj\Debug\net8.0\refin
 C:\Users\alex_\source\repos\MathLibrary\MathLibraryClient\obj\Debug\net8.0\MathLibraryClient.pdb
 C:\Users\alex_\source\repos\MathLibrary\MathLibraryClient\obj\Debug\net8.0\MathLibraryClient.genruntimeconfig.cache
 C:\Users\alex_\source\repos\MathLibrary\MathLibraryClient\obj\Debug\net8.0\ref\MathLibraryClient.dll
+C:\Users\alex_\source\repos\MathLibrary\MathLibraryClient\obj\Debug\net8.0\MathLibraryClient.sourcelink.json
