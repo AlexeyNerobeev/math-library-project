@@ -16,9 +16,13 @@ namespace MathLibraryClient
             try
             {
                 DemoBasicOperations();
+                Console.WriteLine("----------------------------");
                 DemoPrimeNumbers();
+                Console.WriteLine("----------------------------");
                 DemoAdvancedFunctions();
+                Console.WriteLine("----------------------------");
                 DemoQuadraticEquations();
+                Console.WriteLine("----------------------------");
                 DemoEdgeCases();
             }
             catch (Exception ex)
