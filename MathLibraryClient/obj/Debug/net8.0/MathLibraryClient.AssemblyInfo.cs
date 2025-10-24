@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MathLibraryClient")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+075b06d75999b1536551a1e16db30990ed8ba7a5")]
 [assembly: System.Reflection.AssemblyProductAttribute("MathLibraryClient")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MathLibraryClient")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

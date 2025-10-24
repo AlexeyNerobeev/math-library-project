@@ -9,6 +9,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{F9077336-980E-4A86-91CE-C3FCC6CE3051}|MathLibrary\\MathLibrary.csproj|c:\\users\\alex_\\source\\repos\\mathlibrary\\mathlibrary\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F9077336-980E-4A86-91CE-C3FCC6CE3051}|MathLibrary\\MathLibrary.csproj|solutionrelative:mathlibrary\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E567BD6-672A-4F77-BF76-D251BDB91B7B}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{3E567BD6-672A-4F77-BF76-D251BDB91B7B}|C:\\Users\\alex_\\source\\repos\\MathLibrary\\Readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{3E567BD6-672A-4F77-BF76-D251BDB91B7B}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{3E567BD6-672A-4F77-BF76-D251BDB91B7B}|solutionrelative:Readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,13 +30,26 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Readme.md",
+              "DocumentMoniker": "C:\\Users\\alex_\\source\\repos\\MathLibrary\\Readme.md",
+              "RelativeDocumentMoniker": "Readme.md",
+              "ToolTip": "C:\\Users\\alex_\\source\\repos\\MathLibrary\\Readme.md",
+              "RelativeToolTip": "Readme.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-24T15:15:28.062Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\alex_\\source\\repos\\MathLibrary\\MathLibraryClient\\Program.cs",
               "RelativeDocumentMoniker": "MathLibraryClient\\Program.cs",
-              "ToolTip": "C:\\Users\\alex_\\source\\repos\\MathLibrary\\MathLibraryClient\\Program.cs",
-              "RelativeToolTip": "MathLibraryClient\\Program.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAwwFgAAAANAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\alex_\\source\\repos\\MathLibrary\\MathLibraryClient\\Program.cs*",
+              "RelativeToolTip": "MathLibraryClient\\Program.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-24T14:17:35.458Z",
               "EditorCaption": ""
@@ -45,7 +62,7 @@
               "RelativeDocumentMoniker": "MathLibrary\\Class1.cs",
               "ToolTip": "C:\\Users\\alex_\\source\\repos\\MathLibrary\\MathLibrary\\Class1.cs",
               "RelativeToolTip": "MathLibrary\\Class1.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAgwHwAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAEMBAAAAAAAAAAAswGABAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-24T14:02:21.572Z",
               "EditorCaption": ""

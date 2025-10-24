@@ -1,178 +1,204 @@
-﻿using MathLibrary;
+﻿// Подключаем пространство имен из нашей DLL
+using MathLibrary;
 
 namespace MathLibraryClient
 {
+    /// <summary>
+    /// Клиентское приложение для демонстрации работы математической библиотеки
+    /// </summary>
     internal class Program
     {
-        static void Main(string[] args)
+        /// <summary>
+        /// Точка входа в приложение
+        /// </summary>
+        public static void Main(string[] args)
         {
-            Console.WriteLine("=== Демонстрация работы MathLibrary.dll ===\n");
-            double x = 10, y = 4;
-
-            // Используем статические методы из класса Calculator
-            Console.WriteLine($"Сложение: {x} + {y} = {Calculator.Add(x, y)}");
-            Console.WriteLine($"Вычитание: {x} - {y} = {Calculator.Subtract(x, y)}");
-            Console.WriteLine($"Умножение: {x} * {y} = {Calculator.Multiply(x, y)}");
-            Console.WriteLine("----------------------------------------------------");
-
-            // Добавьте обработчик ошибки деления на ноль
             try
             {
-                // Попробуем деление на ноль и выводим результат
-                Console.WriteLine($"Деление: {x} / {y} = {Calculator.Divide(x, y)}");
-                Calculator.Divide(x, 0);
+                DemoBasicOperations();
+                DemoPrimeNumbers();
+                DemoAdvancedFunctions();
+                DemoQuadraticEquations();
+                DemoEdgeCases();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Критическая ошибка: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Демонстрация базовых арифметических операций
+        /// </summary>
+        private static void DemoBasicOperations()
+        {
+            Console.WriteLine("=== Демонстрация работы MathLibrary.dll ===\n");
+
+            const double x = 10, y = 4;
+
+            Console.WriteLine("--- Базовые арифметические операции ---");
+
+            // Безопасное выполнение операций с обработкой исключений
+            SafeExecute(() => Console.WriteLine($"Сложение: {x} + {y} = {Calculator.Add(x, y)}"));
+            SafeExecute(() => Console.WriteLine($"Вычитание: {x} - {y} = {Calculator.Subtract(x, y)}"));
+            SafeExecute(() => Console.WriteLine($"Умножение: {x} * {y} = {Calculator.Multiply(x, y)}"));
+            SafeExecute(() => Console.WriteLine($"Деление: {x} / {y} = {Calculator.Divide(x, y)}"));
+
+            // Демонстрация обработки ошибки деления на ноль
+            SafeExecute(() =>
+            {
+                Console.WriteLine($"Деление на ноль: {x} / 0 = {Calculator.Divide(x, 0)}");
+            }, "Деление на ноль");
+        }
+
+        /// <summary>
+        /// Демонстрация проверки чисел на простоту
+        /// </summary>
+        private static void DemoPrimeNumbers()
+        {
+            Console.WriteLine("\n--- Проверка чисел на простоту ---");
+
+            int[] numbersToCheck = { 1, 2, 3, 4, 17, 25, 97, 100 };
+
+            foreach (int num in numbersToCheck)
+            {
+                SafeExecute(() =>
+                {
+                    bool isPrime = Calculator.IsPrime(num);
+                    Console.WriteLine($"Число {num,3} является простым? -> {isPrime,5}");
+                }, $"проверка числа {num} на простоту");
+            }
+        }
+
+        /// <summary>
+        /// Демонстрация расширенных математических функций
+        /// </summary>
+        private static void DemoAdvancedFunctions()
+        {
+            Console.WriteLine("\n--- Расширенные математические функции ---");
+
+            // Тестирование возведения в степень
+            var powerTests = new[] { (2.0, 3.0), (4.0, 0.5), (5.0, 2.0), (-2.0, 3.0) };
+
+            foreach (var (number, power) in powerTests)
+            {
+                SafeExecute(() =>
+                {
+                    double result = Calculator.Power(number, power);
+                    Console.WriteLine($"Возведение в степень: {number} ^ {power} = {result}");
+                }, $"возведение {number} в степень {power}");
+            }
+
+            // Тестирование факториала
+            int[] factorialTests = { 0, 5, 7, 10, 20 };
+
+            foreach (int n in factorialTests)
+            {
+                SafeExecute(() =>
+                {
+                    long result = Calculator.Factorial(n);
+                    Console.WriteLine($"Факториал {n,2} = {result,20}");
+                }, $"вычисление факториала {n}");
+            }
+        }
+
+        /// <summary>
+        /// Демонстрация решения квадратных уравнений
+        /// </summary>
+        private static void DemoQuadraticEquations()
+        {
+            Console.WriteLine("\n--- Решение квадратных уравнений ---");
+
+            // Тестовые случаи для квадратных уравнений
+            var equations = new[]
+            {
+                (1.0, -5.0, 6.0, "x² - 5x + 6 = 0"),           // Два корня
+                (1.0, -4.0, 4.0, "x² - 4x + 4 = 0"),           // Один корень
+                (1.0, 0.0, 1.0, "x² + 1 = 0"),                 // Нет действительных корней
+                (2.0, -3.0, -2.0, "2x² - 3x - 2 = 0"),         // Два корня
+                (1.0, 2.0, 5.0, "x² + 2x + 5 = 0")            // Нет действительных корней
+            };
+
+            foreach (var (a, b, c, description) in equations)
+            {
+                SafeExecute(() =>
+                {
+                    double? root1, root2;
+                    bool hasRealRoots = Calculator.SolveQuadratic(a, b, c, out root1, out root2);
+
+                    Console.WriteLine($"Уравнение: {description}");
+                    Console.WriteLine($"  Имеет действительные корни: {hasRealRoots}");
+
+                    if (hasRealRoots)
+                    {
+                        Console.WriteLine($"  Корни: x1 = {root1:F4}, x2 = {root2:F4}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("  Действительных корней нет");
+                    }
+                }, $"решение уравнения {description}");
+            }
+        }
+
+        /// <summary>
+        /// Демонстрация граничных случаев и обработки ошибок
+        /// </summary>
+        private static void DemoEdgeCases()
+        {
+            Console.WriteLine("\n--- Граничные случаи и обработка ошибок ---");
+
+            // Тестирование специальных значений
+            SafeExecute(() => Calculator.Add(double.NaN, 5), "сложение с NaN");
+            SafeExecute(() => Calculator.Divide(1, 0), "деление на ноль");
+            SafeExecute(() => Calculator.Factorial(-5), "факториал отрицательного числа");
+            SafeExecute(() => Calculator.Factorial(25), "факториал с переполнением");
+            SafeExecute(() => Calculator.Power(-4, 0.5), "возведение отрицательного числа в дробную степень");
+
+            // Тестирование вырожденных уравнений
+            var degenerateEquations = new[]
+            {
+                (0.0, 0.0, 0.0, "0 = 0"),
+                (0.0, 0.0, 1.0, "1 = 0"),
+                (0.0, 2.0, 3.0, "2x + 3 = 0")
+            };
+
+            foreach (var (a, b, c, description) in degenerateEquations)
+            {
+                SafeExecute(() =>
+                {
+                    double? root1, root2;
+                    Calculator.SolveQuadratic(a, b, c, out root1, out root2);
+                }, $"решение вырожденного уравнения {description}");
+            }
+        }
+
+        /// <summary>
+        /// Безопасное выполнение операции с перехватом исключений
+        /// </summary>
+        /// <param name="action">Выполняемая операция</param>
+        /// <param name="operationName">Название операции для сообщения об ошибке</param>
+        private static void SafeExecute(Action action, string operationName = "операция")
+        {
+            try
+            {
+                action();
             }
             catch (DivideByZeroException ex)
             {
-                Console.WriteLine($"Ошибка: {ex.Message}");
+                Console.WriteLine($"Ошибка при {operationName}: {ex.Message}");
             }
             catch (ArgumentException ex)
             {
-                Console.WriteLine($"Ошибка: {ex.Message}");
-            }
-
-            Console.WriteLine("\n--- Проверка чисел на простоту ---");
-            // создаем массив целых чисел
-            int[] numbersToCheck = { 1, 2, 3, 4, 17, 25, 97 };
-            // проходимся по массиву проверяем числа
-            foreach (int num in numbersToCheck)
-            {
-                try
-                {
-                    bool isPrime = Calculator.IsPrime(num);
-                    Console.WriteLine($"Число {num} является простым? -> {isPrime}");
-                }
-                catch (ArgumentException ex)
-                {
-                    Console.WriteLine($"Ошибка при проверке числа {num}: {ex.Message}");
-                }
-            }
-
-            // Демонстрация новых методов
-            Console.WriteLine("\n--- Новый функционал ---");
-
-            // Тестирование Power
-            try
-            {
-                Console.WriteLine($"Возведение в степень: {2} ^ {3} = {Calculator.Power(2, 3)}");
-                Console.WriteLine($"Возведение в степень: {4} ^ {0.5} = {Calculator.Power(4, 0.5)}");
-
-                // Тестирование с недопустимыми параметрами
-                Console.WriteLine($"Возведение в степень: {-4} ^ {0.5} = {Calculator.Power(-4, 0.5)}");
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при возведении в степень: {ex.Message}");
-            }
-
-            Console.WriteLine("----------------------------------------------------");
-
-            // Тестирование Factorial
-            try
-            {
-                Console.WriteLine($"Факториал {5} = {Calculator.Factorial(5)}");
-                Console.WriteLine($"Факториал {0} = {Calculator.Factorial(0)}");
-
-                // Попытка вычислить факториал отрицательного числа
-                Calculator.Factorial(-1);
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при вычислении факториала: {ex.Message}");
+                Console.WriteLine($"Ошибка при {operationName}: {ex.Message}");
             }
             catch (OverflowException ex)
             {
-                Console.WriteLine($"Переполнение при вычислении факториала: {ex.Message}");
+                Console.WriteLine($"Переполнение при {operationName}: {ex.Message}");
             }
-
-            // Тестирование SolveQuadratic
-            Console.WriteLine("\n--- Решение квадратных уравнений ---");
-
-            // Уравнение с двумя корнями: x^2 - 5x + 6 = 0
-            double? root1, root2;
-            try
+            catch (Exception ex)
             {
-                bool hasRealRoots = Calculator.SolveQuadratic(1, -5, 6, out root1, out root2);
-                Console.WriteLine($"Уравнение: x^2 - 5x + 6 = 0");
-                Console.WriteLine($"Имеет действительные корни: {hasRealRoots}");
-                if (hasRealRoots)
-                {
-                    Console.WriteLine($"Корни: x1 = {root1}, x2 = {root2}");
-                }
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при решении уравнения: {ex.Message}");
-            }
-
-            // Уравнение с одним корнем: x^2 - 4x + 4 = 0
-            try
-            {
-                bool hasRealRoots = Calculator.SolveQuadratic(1, -4, 4, out root1, out root2);
-                Console.WriteLine($"\nУравнение: x^2 - 4x + 4 = 0");
-                Console.WriteLine($"Имеет действительные корни: {hasRealRoots}");
-                if (hasRealRoots)
-                {
-                    Console.WriteLine($"Корни: x1 = {root1}, x2 = {root2}");
-                }
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при решении уравнения: {ex.Message}");
-            }
-
-            // Уравнение без действительных корней: x^2 + 1 = 0
-            try
-            {
-                bool hasRealRoots = Calculator.SolveQuadratic(1, 0, 1, out root1, out root2);
-                Console.WriteLine($"\nУравнение: x^2 + 1 = 0");
-                Console.WriteLine($"Имеет действительные корни: {hasRealRoots}");
-                if (hasRealRoots)
-                {
-                    Console.WriteLine($"Корни: x1 = {root1}, x2 = {root2}");
-                }
-                else
-                {
-                    Console.WriteLine("Действительных корней нет");
-                }
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при решении уравнения: {ex.Message}");
-            }
-
-            // Тестирование граничных случаев
-            Console.WriteLine("\n--- Граничные случаи ---");
-
-            // Нулевой коэффициент a
-            try
-            {
-                bool hasRealRoots = Calculator.SolveQuadratic(0, 2, 3, out root1, out root2);
-                Console.WriteLine($"Уравнение: 0*x^2 + 2x + 3 = 0");
-                Console.WriteLine($"Имеет действительные корни: {hasRealRoots}");
-                if (hasRealRoots)
-                {
-                    Console.WriteLine($"Корень: x = {root1}");
-                }
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при решении уравнения: {ex.Message}");
-            }
-
-            // Очень большие числа для факториала
-            try
-            {
-                Console.WriteLine($"Факториал {20} = {Calculator.Factorial(20)}");
-                Calculator.Factorial(50); // Это вызовет переполнение
-            }
-            catch (OverflowException ex)
-            {
-                Console.WriteLine($"Переполнение при вычислении факториала: {ex.Message}"); //переполнение
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"Ошибка при вычислении факториала: {ex.Message}"); //ошибка
+                Console.WriteLine($"Неожиданная ошибка при {operationName}: {ex.Message}");
             }
         }
     }
